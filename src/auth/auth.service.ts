@@ -79,9 +79,8 @@ export class AuthService {
     res.clearCookie('access_token', {
       httpOnly: true,
       secure: isProd,
-      sameSite: 'lax',
+      sameSite: isProd ? 'none' : 'lax',
     });
-
     return { message: 'Logged out successfully' };
   }
 
